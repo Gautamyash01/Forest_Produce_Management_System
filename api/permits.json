@@ -1,0 +1,61 @@
+{
+    "success": true,
+    "total": 5,
+    "data": [
+        {
+            "permit_id": 1,
+            "permit_number": "FP/2024/0001",
+            "industry_name": "Timber Corporation Ltd",
+            "produce_name": "Teak Wood",
+            "permitted_quantity": "500.00",
+            "issued_quantity": "350.00",
+            "issue_date": "2024-01-15",
+            "expiry_date": "2025-12-31",
+            "status": "ACTIVE"
+        },
+        {
+            "permit_id": 2,
+            "permit_number": "FP/2024/0002",
+            "industry_name": "Timber Corporation Ltd",
+            "produce_name": "Rosewood",
+            "permitted_quantity": "200.00",
+            "issued_quantity": "150.00",
+            "issue_date": "2024-02-01",
+            "expiry_date": "2025-11-30",
+            "status": "ACTIVE"
+        },
+        {
+            "permit_id": 3,
+            "permit_number": "FP/2024/0003",
+            "industry_name": "Medicinal Plants Extractors",
+            "produce_name": "Amla",
+            "permitted_quantity": "2000.00",
+            "issued_quantity": "1800.00",
+            "issue_date": "2024-03-10",
+            "expiry_date": "2024-09-30",
+            "status": "EXPIRED"
+        },
+        {
+            "permit_id": 4,
+            "permit_number": "FP/2023/0001",
+            "industry_name": "Bamboo Products Industries",
+            "produce_name": "Bamboo",
+            "permitted_quantity": "1000.00",
+            "issued_quantity": "750.00",
+            "issue_date": "2023-12-01",
+            "expiry_date": "2024-08-31",
+            "status": "EXPIRED"
+        },
+        {
+            "permit_id": 5,
+            "permit_number": "FP/2024/0004",
+            "industry_name": "Timber Corporation Ltd",
+            "produce_name": "Sal Wood",
+            "permitted_quantity": "800.00",
+            "issued_quantity": "400.00",
+            "issue_date": "2024-04-15",
+            "expiry_date": "2025-10-31",
+            "status": "ACTIVE"
+        }
+    ]
+}

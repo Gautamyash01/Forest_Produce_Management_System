@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Debug Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .debug-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        .output { background: #f5f5f5; padding: 10px; margin: 10px 0; font-family: monospace; }
+        button { padding: 10px 15px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Data Debug Test</h1>
+    
+    <div class="debug-section">
+        <h2>Check Shared Data</h2>
+        <button onclick="checkSharedData()">Check Shared Data</button>
+        <div id="shared-output" class="output"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>Check localStorage</h2>
+        <button onclick="checkLocalStorage()">Check localStorage</button>
+        <div id="storage-output" class="output"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>Load Default Data</h2>
+        <button onclick="loadDefaultData()">Load Default Data</button>
+        <div id="default-output" class="output"></div>
+    </div>
+    
+    <div class="debug-section">
+        <h2>Save to localStorage</h2>
+        <button onclick="saveToStorage()">Save to localStorage</button>
+        <div id="save-output" class="output"></div>
+    </div>
+
+    <script src="js/shared-data.js"></script>
+    <script>
+        function log(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.innerHTML += message + '<br>';
+            console.log(message);
+        }
+        
+        function checkSharedData() {
+            const output = document.getElementById('shared-output');
+            output.innerHTML = '';
+            
+            try {
+                log('shared-output', '🔍 Checking shared data...');
+                
+                if (window.forestManagementData) {
+                    log('shared-output', '✅ window.forestManagementData exists');
+                    log('shared-output', '📊 Forest regions: ' + window.forestManagementData.forestRegions.length);
+                    log('shared-output', '📋 Permits: ' + window.forestManagementData.permits.length);
+                    
+                    log('shared-output', '📄 Forest Regions:');
+                    window.forestManagementData.forestRegions.forEach((region, index) => {
+                        log('shared-output', `  ${index + 1}. ${region.region_name} (${region.area_sq_km} sq km)`);
+                    });
+                    
+                    log('shared-output', '📄 Permits:');
+                    window.forestManagementData.permits.forEach((permit, index) => {
+                        log('shared-output', `  ${index + 1}. ${permit.permit_number} - ${permit.industry_name}`);
+                    });
+                } else {
+                    log('shared-output', '❌ window.forestManagementData does not exist');
+                }
+                
+                if (window.dataManager) {
+                    log('shared-output', '✅ window.dataManager exists');
+                    const regions = window.dataManager.getForestRegions();
+                    const permits = window.dataManager.getPermits();
+                    log('shared-output', '📊 Data Manager - Regions: ' + regions.length);
+                    log('shared-output', '📊 Data Manager - Permits: ' + permits.length);
+                } else {
+                    log('shared-output', '❌ window.dataManager does not exist');
+                }
+                
+            } catch (error) {
+                log('shared-output', '❌ Error: ' + error.message);
+            }
+        }
+        
+        function checkLocalStorage() {
+            const output = document.getElementById('storage-output');
+            output.innerHTML = '';
+            
+            try {
+                log('storage-output', '🔍 Checking localStorage...');
+                
+                const stored = localStorage.getItem('forestManagementData');
+                if (stored) {
+                    log('storage-output', '✅ Found data in localStorage');
+                    log('storage-output', '📏 Size: ' + stored.length + ' bytes');
+                    
+                    const data = JSON.parse(stored);
+                    log('storage-output', '📊 Forest regions in storage: ' + data.forestRegions.length);
+                    log('storage-output', '📋 Permits in storage: ' + data.permits.length);
+                    
+                    const timestamp = localStorage.getItem('forestManagementData_timestamp');
+                    if (timestamp) {
+                        log('storage-output', '🕐 Last saved: ' + new Date(timestamp).toLocaleString());
+                    }
+                } else {
+                    log('storage-output', '❌ No data found in localStorage');
+                }
+                
+                log('storage-output', '📊 Total localStorage keys: ' + localStorage.length);
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    log('storage-output', '🔑 Key: ' + key);
+                }
+                
+            } catch (error) {
+                log('storage-output', '❌ Error: ' + error.message);
+            }
+        }
+        
+        function loadDefaultData() {
+            const output = document.getElementById('default-output');
+            output.innerHTML = '';
+            
+            try {
+                log('default-output', '🔄 Loading default data...');
+                
+                if (window.dataManager) {
+                    const result = window.dataManager.loadFromStorage();
+                    if (result) {
+                        log('default-output', '✅ Data loaded from localStorage');
+                    } else {
+                        log('default-output', 'ℹ️ No stored data, using defaults');
+                    }
+                    
+                    const regions = window.dataManager.getForestRegions();
+                    const permits = window.dataManager.getPermits();
+                    log('default-output', '📊 Current regions: ' + regions.length);
+                    log('default-output', '📋 Current permits: ' + permits.length);
+                } else {
+                    log('default-output', '❌ window.dataManager not found');
+                }
+                
+            } catch (error) {
+                log('default-output', '❌ Error: ' + error.message);
+            }
+        }
+        
+        function saveToStorage() {
+            const output = document.getElementById('save-output');
+            output.innerHTML = '';
+            
+            try {
+                log('save-output', '💾 Saving to localStorage...');
+                
+                if (window.dataManager) {
+                    const result = window.dataManager.saveToStorage();
+                    if (result) {
+                        log('save-output', '✅ Save successful');
+                    } else {
+                        log('save-output', '❌ Save failed');
+                    }
+                } else {
+                    log('save-output', '❌ window.dataManager not found');
+                }
+                
+            } catch (error) {
+                log('save-output', '❌ Error: ' + error.message);
+            }
+        }
+        
+        // Auto-check on load
+        window.onload = function() {
+            setTimeout(() => {
+                checkSharedData();
+                checkLocalStorage();
+            }, 1000);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Regions - Forest Produce Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🌲 Forest Department</h1>
+                    <p>Government of State</p>
+                </div>
+                <div class="header-title">
+                    <h1>Forest Regions Management</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="forest_regions.html" class="active">Forest Regions</a></li>
+                <li><a href="#">Produce</a></li>
+                <li><a href="data-management.html">Data Management</a></li>
+                <li><a href="permits.html">Permits</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div id="alert-container"></div>
+            
+            <!-- Add/Edit Forest Region Form -->
+            <div class="form-container" id="region-form" style="display: none;">
+                <h3 id="form-title">Add New Forest Region</h3>
+                <form onsubmit="handleRegionSubmit(event)">
+                    <input type="hidden" id="region_id" name="region_id">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="region_name">Region Name *</label>
+                            <input type="text" id="region_name" name="region_name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="area_sq_km">Area (sq. km) *</label>
+                            <input type="number" id="area_sq_km" name="area_sq_km" class="form-control" step="0.01" min="0.01" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="forest_type">Forest Type *</label>
+                            <select id="forest_type" name="forest_type" class="form-control" required>
+                                <option value="">Select Forest Type</option>
+                                <option value="Tropical Rainforest">Tropical Rainforest</option>
+                                <option value="Temperate Forest">Temperate Forest</option>
+                                <option value="Mixed Deciduous">Mixed Deciduous</option>
+                                <option value="Mangrove Forest">Mangrove Forest</option>
+                                <option value="Dry Deciduous">Dry Deciduous</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jurisdiction_officer">Jurisdiction Officer *</label>
+                            <input type="text" id="jurisdiction_officer" name="jurisdiction_officer" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-success">Save Region</button>
+                        <button type="button" class="btn btn-secondary" onclick="hideRegionForm()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Forest Regions List -->
+            <section class="data-section">
+                <div class="section-header">
+                    <h2>Forest Regions - MySQL Database</h2>
+                    <div class="section-actions">
+                        <input type="text" id="search-input" placeholder="Search regions..." class="form-control" style="width: 200px; margin-right: 10px;" onkeyup="searchRegions()">
+                        <button onclick="showAddRegionForm()" class="btn btn-primary">➕ Add Region</button>
+                        <button onclick="loadForestRegions()" class="btn btn-secondary">🔄 Refresh</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Region ID</th>
+                                <th>Region Name</th>
+                                <th>Area (sq. km)</th>
+                                <th>Forest Type</th>
+                                <th>Jurisdiction Officer</th>
+                                <th>Created Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="regions-table">
+                            <tr>
+                                <td colspan="7" class="loading">Loading forest regions from MySQL...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Region Statistics -->
+            <section class="stats-section">
+                <h2>Region Statistics - MySQL</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏞️</div>
+                        <div class="stat-info">
+                            <h3 id="total-regions">0</h3>
+                            <p>Total Regions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📏</div>
+                        <div class="stat-info">
+                            <h3 id="total-area">0</h3>
+                            <p>Total Area (sq. km)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🌳</div>
+                        <div class="stat-info">
+                            <h3 id="avg-area">0</h3>
+                            <p>Average Area (sq. km)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🌲</div>
+                        <div class="stat-info">
+                            <h3 id="common-type">-</h3>
+                            <p>Most Common Type</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Database Information -->
+            <section class="db-info-section">
+                <h2>MySQL Database Information</h2>
+                <div class="db-info-grid">
+                    <div class="info-card">
+                        <h4>Database Engine</h4>
+                        <p>InnoDB</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Character Set</h4>
+                        <p>utf8mb4</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Table Structure</h4>
+                        <p>Normalized to 3NF</p>
+                    </div>
+                    <div class="info-card">
+                        <h4>Foreign Keys</h4>
+                        <p>Enabled with CASCADE</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Forest Department, Government of State. All rights reserved.</p>
+            <p>Forest Produce Management & Permit Monitoring System v1.0</p>
+        </div>
+    </footer>
+
+    <script src="js/shared-data.js"></script>
+    <script src="js/debug-storage.js"></script>
+    <script src="js/simple_forest_regions.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{
+    "success": true,
+    "total": 5,
+    "data": [
+        {
+            "region_id": 1,
+            "region_name": "Western Ghats Reserve",
+            "area_sq_km": "1250.75",
+            "forest_type": "TROPICAL",
+            "jurisdiction_officer": "R. Kumar",
+            "created_date": "2024-01-15 10:30:00"
+        },
+        {
+            "region_id": 2,
+            "region_name": "Central Highlands",
+            "area_sq_km": "890.50",
+            "forest_type": "DECIDUOUS",
+            "jurisdiction_officer": "S. Patel",
+            "created_date": "2024-01-16 11:45:00"
+        },
+        {
+            "region_id": 3,
+            "region_name": "Eastern Conifer Zone",
+            "area_sq_km": "2100.00",
+            "forest_type": "CONIFEROUS",
+            "jurisdiction_officer": "M. Singh",
+            "created_date": "2024-01-17 09:20:00"
+        },
+        {
+            "region_id": 4,
+            "region_name": "Northern Mixed Forest",
+            "area_sq_km": "1567.25",
+            "forest_type": "MIXED",
+            "jurisdiction_officer": "A. Sharma",
+            "created_date": "2024-01-18 14:15:00"
+        },
+        {
+            "region_id": 5,
+            "region_name": "Southern Tropical Belt",
+            "area_sq_km": "945.80",
+            "forest_type": "TROPICAL",
+            "jurisdiction_officer": "K. Reddy",
+            "created_date": "2024-01-19 16:30:00"
+        }
+    ]
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permits - Forest Produce Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🌲 Forest Department</h1>
+                    <p>Government of State</p>
+                </div>
+                <div class="header-title">
+                    <h1>Permit Management</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="forest_regions.html">Forest Regions</a></li>
+                <li><a href="#" class="active">Permits</a></li>
+                <li><a href="#">Produce</a></li>
+                <li><a href="data-management.html">Data Management</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div id="alert-container"></div>
+            
+            <!-- Permit Statistics -->
+            <section class="stats-section">
+                <h2>Permit Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <h3 id="total-permits">10</h3>
+                            <p>Total Permits</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <h3 id="active-permits">3</h3>
+                            <p>Active Permits</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⏰</div>
+                        <div class="stat-info">
+                            <h3 id="expired-permits">2</h3>
+                            <p>Expired Permits</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🔔</div>
+                        <div class="stat-info">
+                            <h3 id="expiring-permits">1</h3>
+                            <p>Expiring Soon</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Permits List -->
+            <section class="data-section">
+                <div class="section-header">
+                    <h2>All Permits</h2>
+                    <div class="section-actions">
+                        <button onclick="showAddPermitForm()" class="btn btn-success">📝 Issue New Permit</button>
+                        <button onclick="refreshPermits()" class="btn btn-secondary">🔄 Refresh</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Permit Number</th>
+                                <th>Industry</th>
+                                <th>Produce</th>
+                                <th>Permitted Quantity</th>
+                                <th>Issued Quantity</th>
+                                <th>Issue Date</th>
+                                <th>Expiry Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="permits-table">
+                            <tr>
+                                <td colspan="9" class="loading">Loading permits...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Forest Department, Government of State. All rights reserved.</p>
+            <p>Forest Produce Management & Permit Monitoring System v1.0</p>
+        </div>
+    </footer>
+
+    <script src="js/shared-data.js"></script>
+    <script src="js/debug-storage.js"></script>
+    <script src="js/simple_permits.js"></script>
+</body>
+</html>

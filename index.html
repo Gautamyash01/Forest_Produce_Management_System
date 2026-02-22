@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forest Produce Management System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🌲 Forest Department</h1>
+                    <p>Government of State</p>
+                </div>
+                <div class="header-title">
+                    <h1>Forest Produce Management & Permit Monitoring System</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navigation">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Dashboard</a></li>
+                <li><a href="forest_regions.html">Forest Regions</a></li>
+                <li><a href="#">Produce</a></li>
+                <li><a href="data-management.html">Data Management</a></li>
+                <li><a href="permits.html">Permits</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <section class="dashboard">
+                <h2>System Dashboard</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🏞️</div>
+                        <div class="stat-info">
+                            <h3 id="total-regions">0</h3>
+                            <p>Forest Regions</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🌿</div>
+                        <div class="stat-info">
+                            <h3 id="total-produce">0</h3>
+                            <p>Produce Types</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">🏭</div>
+                        <div class="stat-info">
+                            <h3 id="total-industries">0</h3>
+                            <p>Registered Industries</p>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">📋</div>
+                        <div class="stat-info">
+                            <h3 id="active-permits">0</h3>
+                            <p>Active Permits</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-section">
+                        <h3>Recent Permits</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Permit Number</th>
+                                        <th>Industry</th>
+                                        <th>Produce</th>
+                                        <th>Status</th>
+                                        <th>Expiry Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-permits">
+                                    <tr>
+                                        <td colspan="5" class="loading">Loading data from MySQL...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="section-footer">
+                            <a href="permits.html" class="btn btn-primary">View All Permits</a>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-section">
+                        <h3>Permit Status Summary</h3>
+                        <div class="summary-cards">
+                            <div class="summary-card active">
+                                <h4 id="active-count">0</h4>
+                                <p>Active Permits</p>
+                            </div>
+                            <div class="summary-card expired">
+                                <h4 id="expired-count">0</h4>
+                                <p>Expired Permits</p>
+                            </div>
+                            <div class="summary-card expiring">
+                                <h4 id="expiring-count">0</h4>
+                                <p>Expiring Soon</p>
+                            </div>
+                        </div>
+                        <div class="section-footer">
+                            <button onclick="refreshDashboard()" class="btn btn-secondary">Refresh Dashboard</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section full-width">
+                    <h3>Database Information</h3>
+                    <div class="db-info-grid">
+                        <div class="info-card">
+                            <h4>Database Type</h4>
+                            <p>MySQL 8.0+</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>Connection Status</h4>
+                            <p id="db-status">Checking...</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>Last Updated</h4>
+                            <p id="last-updated">Never</p>
+                        </div>
+                        <div class="info-card">
+                            <h4>Data Source</h4>
+                            <p>MySQL Database</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-section full-width">
+                    <h3>Quick Actions</h3>
+                    <div class="action-buttons">
+                        <a href="permits.html" onclick="issueNewPermit()" class="btn btn-success">📝 Issue New Permit</a>
+                        <a href="forest_regions.html" class="btn btn-info">➕ Add Forest Region</a>
+                        <a href="#" class="btn btn-warning" onclick="registerProduce()">🌱 Register Produce</a>
+                        <a href="#" class="btn btn-primary" onclick="registerIndustry()">🏭 Register Industry</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Forest Department, Government of State. All rights reserved.</p>
+            <p>Forest Produce Management & Permit Monitoring System v1.0</p>
+        </div>
+    </footer>
+
+    <script src="js/shared-data.js"></script>
+    <script src="js/debug-storage.js"></script>
+    <script src="js/simple_dashboard.js"></script>
+</body>
+</html>

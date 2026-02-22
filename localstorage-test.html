@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalStorage Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 15px; border: 1px solid #ccc; }
+        button { padding: 10px 15px; margin: 5px; }
+        .output { background: #f5f5f5; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>LocalStorage Debug Test</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Basic LocalStorage</h2>
+        <button onclick="testBasicStorage()">Test Basic Storage</button>
+        <div id="basic-output" class="output"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 2: Forest Data Storage</h2>
+        <button onclick="testForestData()">Test Forest Data</button>
+        <div id="forest-output" class="output"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 3: Check Current Storage</h2>
+        <button onclick="checkCurrentStorage()">Check Current Storage</button>
+        <div id="current-output" class="output"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 4: Clear Storage</h2>
+        <button onclick="clearStorage()">Clear All Storage</button>
+        <div id="clear-output" class="output"></div>
+    </div>
+
+    <script>
+        function log(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.innerHTML += message + '<br>';
+            console.log(message);
+        }
+        
+        function testBasicStorage() {
+            const output = document.getElementById('basic-output');
+            output.innerHTML = '';
+            
+            try {
+                // Test basic storage
+                localStorage.setItem('test-key', 'test-value');
+                const retrieved = localStorage.getItem('test-key');
+                
+                if (retrieved === 'test-value') {
+                    log('basic-output', '✅ Basic localStorage works: ' + retrieved);
+                } else {
+                    log('basic-output', '❌ Basic localStorage failed');
+                }
+                
+                // Test object storage
+                const testObj = { name: 'Test Region', area: 1000 };
+                localStorage.setItem('test-object', JSON.stringify(testObj));
+                const retrievedObj = JSON.parse(localStorage.getItem('test-object'));
+                
+                if (retrievedObj.name === 'Test Region') {
+                    log('basic-output', '✅ Object storage works: ' + JSON.stringify(retrievedObj));
+                } else {
+                    log('basic-output', '❌ Object storage failed');
+                }
+                
+            } catch (error) {
+                log('basic-output', '❌ Error: ' + error.message);
+            }
+        }
+        
+        function testForestData() {
+            const output = document.getElementById('forest-output');
+            output.innerHTML = '';
+            
+            try {
+                // Create test forest data
+                const testData = {
+                    forestRegions: [
+                        { region_id: 1, region_name: 'Test Region', area_sq_km: 1000 }
+                    ],
+                    permits: []
+                };
+                
+                // Save to localStorage
+                localStorage.setItem('forestManagementData', JSON.stringify(testData));
+                log('forest-output', '✅ Saved test data to localStorage');
+                
+                // Retrieve from localStorage
+                const retrieved = JSON.parse(localStorage.getItem('forestManagementData'));
+                log('forest-output', '✅ Retrieved data: ' + JSON.stringify(retrieved));
+                
+                // Check if data matches
+                if (retrieved.forestRegions[0].region_name === 'Test Region') {
+                    log('forest-output', '✅ Data integrity check passed');
+                } else {
+                    log('forest-output', '❌ Data integrity check failed');
+                }
+                
+            } catch (error) {
+                log('forest-output', '❌ Error: ' + error.message);
+            }
+        }
+        
+        function checkCurrentStorage() {
+            const output = document.getElementById('current-output');
+            output.innerHTML = '';
+            
+            try {
+                // Check all localStorage keys
+                log('current-output', '📊 Current localStorage contents:');
+                
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    const value = localStorage.getItem(key);
+                    const size = new Blob([value]).size;
+                    log('current-output', `🔑 ${key}: ${size} bytes`);
+                    
+                    if (key === 'forestManagementData') {
+                        const data = JSON.parse(value);
+                        log('current-output', `📁 Forest regions: ${data.forestRegions ? data.forestRegions.length : 0}`);
+                        log('current-output', `📋 Permits: ${data.permits ? data.permits.length : 0}`);
+                    }
+                }
+                
+                if (localStorage.length === 0) {
+                    log('current-output', '📭 localStorage is empty');
+                }
+                
+            } catch (error) {
+                log('current-output', '❌ Error: ' + error.message);
+            }
+        }
+        
+        function clearStorage() {
+            const output = document.getElementById('clear-output');
+            output.innerHTML = '';
+            
+            try {
+                localStorage.clear();
+                log('clear-output', '✅ localStorage cleared');
+                
+                // Verify it's empty
+                if (localStorage.length === 0) {
+                    log('clear-output', '✅ Verification: localStorage is now empty');
+                } else {
+                    log('clear-output', '❌ Verification: localStorage still has data');
+                }
+                
+            } catch (error) {
+                log('clear-output', '❌ Error: ' + error.message);
+            }
+        }
+        
+        // Auto-check on load
+        window.onload = function() {
+            checkCurrentStorage();
+        };
+    </script>
+</body>
+</html>
